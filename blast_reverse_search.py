@@ -1,3 +1,10 @@
+"""
+Author: Suhotro Gorai
+Date: 2026-10-20
+Script Name: blast_reverse_search.py
+Script Description: Perform reverse BLAST search for a given accession number.
+"""
+## importing necessary libraries from BioPython
 from Bio.Blast import NCBIWWW
 from Bio.Blast import NCBIXML
 
@@ -12,7 +19,7 @@ def get_full_accession(hit):
             return p
     return hit.accession
 
-accession_number = "WP_014635509.1"  # Replace with your accession number
+accession_number = input("Enter accession number: ")  # Replace with your accession number
 print(f"Performing reverse BLAST search for accession: {accession_number}")
 reverse_result_stream = blast_search(accession_number)
 print("Reverse BLAST search completed.")

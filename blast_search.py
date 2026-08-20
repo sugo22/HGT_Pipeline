@@ -1,3 +1,10 @@
+"""
+Author: Suhotro Gorai
+Date: 2026-10-20
+Script Name: blast_search.py
+Script Description: Perform BLAST search for a given accession number.
+"""
+## importing necessary libraries from BioPython
 from Bio.Blast import NCBIWWW
 from Bio.Blast import NCBIXML
 
@@ -11,7 +18,7 @@ def get_full_accession(hit):
             return p
     return hit.accession
 
-accession = "QBX28239.1"
+accession = input("Enter accession number: ")
 print(f"Performing BLAST search for accession: {accession}")
 result_qb = blast_search(accession)
 print("BLAST search completed.")

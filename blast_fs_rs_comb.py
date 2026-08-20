@@ -1,10 +1,19 @@
+"""
+Author: Suhotro Gorai
+Date: 2026-10-20
+Script Name: blast_fs_rs_comb.py (adapted and modified from https://github.com/genomesolver/CSPpipeline/blob/master/blast_research.py)
+Script Description:
+This script performs a BLAST search for a given accession number, retrieves the top hit, and then performs a reverse BLAST on that top hit to check for horizontal gene transfer events.
+The results are saved in both XML and CSV formats.
+"""
+
+## importing necessary libraries from BioPython
 from Bio.Blast import NCBIWWW
 from Bio.Blast import NCBIXML
+##importing library to write the results in csv format
 import csv
 
-# ---------------------------------------------------------
-# Shared helper functions
-# ---------------------------------------------------------
+## functions for the script
 def blast_search(sequence, entrez_query=None):
     """Run BLASTP search with optional Entrez query."""
     return NCBIWWW.qblast(
@@ -50,19 +59,12 @@ def process_results(accession, xml_file, csv_file):
     print("E-value:", evalue)
     print("Description:", description)
 
-    # -----------------------------
-    # Write CSV (minimal addition)
-    # -----------------------------
     with open(csv_file, "w", newline="") as csv_out:
         writer = csv.writer(csv_out)
         writer.writerow(["Query", "TopHitAccession", "Evalue", "Description"])
         writer.writerow([accession, full_acc, evalue, description])
 
     return full_acc   # return top hit accession
-
-# ---------------------------------------------------------
-# Unified main workflow
-# ---------------------------------------------------------
 
 def run_blast(accession, reverse=False):
     """Run either normal BLAST or reverse BLAST."""
@@ -86,9 +88,6 @@ def run_blast(accession, reverse=False):
     # Parse + print results + write CSV
     return process_results(accession, output_file, csv_file)
 
-# ---------------------------------------------------------
-# Choose which mode to run
-# ---------------------------------------------------------
 if __name__ == "__main__":
     accession = input("Enter accession number: ")  # user-provided accession
 
