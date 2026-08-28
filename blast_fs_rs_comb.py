@@ -14,19 +14,20 @@ from Bio.Blast import NCBIXML
 import csv
 
 ## functions for the script
-def blast_search(sequence, entrez_query=None):
+#### function to run BLASTP search against the nr database with accession as input and optional entrez query parameter
+def blast_search(accession, entrez_query=None):
     """Run BLASTP search with optional Entrez query."""
     return NCBIWWW.qblast(
         program="blastp",
         database="nr",
-        sequence=sequence,
+        sequence=accession,
         entrez_query=entrez_query)
 
 def get_full_accession(hit):
-    """Extract full accession including version."""
+    """Extract the full accession"""
     parts = hit.hit_id.split("|")
     for p in parts:
-        if "." in p:  # versioned accession
+        if "." in p:
             return p
     return hit.accession
 
@@ -34,8 +35,6 @@ def process_results(accession, xml_file, csv_file):
     """Parse XML, print top hit, and store results in CSV."""
     with open(xml_file) as result_handle:
         blast_record = NCBIXML.read(result_handle)
-
-    print("Total number of hits:", len(blast_record.alignments))
 
     if not blast_record.alignments:
         print("No hits found.")
@@ -81,13 +80,14 @@ def run_blast(accession, reverse=False):
 
     print("BLAST search completed.")
 
-    # Save XML
+    # Save the output into an XML format
     with open(output_file, "w") as out_blast:
         out_blast.write(result_stream.read())
 
-    # Parse + print results + write CSV
+    # Parse the result, print and write the CSV file
     return process_results(accession, output_file, csv_file)
 
+## main portion of the pipeline
 if __name__ == "__main__":
     accession = input("Enter accession number: ")  # user-provided accession
 
